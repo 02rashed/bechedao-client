@@ -11,11 +11,13 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@better-auth/mongo-adapter": "^1.7.32",
+    "@google/genai": "^3.12.0",
     "@hugeicons/core-free-icons": "^4.5.0",
     "@hugeicons/react": "^1.1.11",
     "better-auth": "^1.7.32",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "mongodb": "^7.10.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
