@@ -2,6 +2,8 @@
 
 Community buy & sell marketplace for pre-owned goods in Bangladesh.
 
+Check it out here : https://bechedao-client.vercel.app/
+
 ## Stack
 - Next.js 16 (App Router, JavaScript) + React 19
 - Better Auth 1.7 (email/password + Google) with the MongoDB adapter — **auth lives only here**
