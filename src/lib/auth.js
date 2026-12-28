@@ -26,6 +26,16 @@ try { issuer = new URL(baseURL).origin; } catch { /* keep raw */ }
 
 export const auth = betterAuth({
   baseURL,
+  // Accept auth requests from the configured app origin AND local dev
+  // origins. Without trustedOrigins, Better Auth rejects any Origin that
+  // does not match BETTER_AUTH_URL (e.g. deploying with the production
+  // URL in .env then logging in on localhost gives 403 Invalid origin).
+  trustedOrigins: [
+    issuer,
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    ...(process.env.NEXT_PUBLIC_APP_URL ? [process.env.NEXT_PUBLIC_APP_URL] : []),
+  ].filter(Boolean),
   secret: process.env.BETTER_AUTH_SECRET,
   database: mongodbAdapter(db, { client }),
   emailAndPassword: { enabled: true },
